@@ -30,7 +30,7 @@ const userSchema = new mongoose.Schema({
     enum: ['beginner', 'intermediate', 'advanced', 'expert'],
     default: 'beginner'
   },
-  interests: [String], // e.g., ['cybersecurity', 'networking', 'cloud']
+  interests: [String],
   completedQuizzes: [{
     quizId: mongoose.Schema.Types.ObjectId,
     score: Number,
@@ -40,6 +40,15 @@ const userSchema = new mongoose.Schema({
     type: Number,
     default: 0
   },
+  isAdmin: {
+    type: Boolean,
+    default: false
+  },
+  isVerified: {
+    type: Boolean,
+    default: false
+  },
+  verificationToken: String,
   createdAt: {
     type: Date,
     default: Date.now
