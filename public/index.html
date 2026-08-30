@@ -1,237 +1,209 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tech Knowledge Testing Platform</title>
-    <link rel="stylesheet" href="styles/main.css">
-    <link rel="stylesheet" href="styles/responsive.css">
-</head>
-<body>
-    <div id="app">
-        <nav class="navbar">
-            <div class="navbar-container">
-                <h1 class="logo">TechQuiz Pro</h1>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="#" onclick="navigateTo('home')">Home</a></li>
-                    <li><a href="#" onclick="navigateTo('quizzes')">Quizzes</a></li>
-                    <li><a href="#" onclick="navigateTo('leaderboard')">Leaderboard</a></li>
-                    <li><a href="#" onclick="navigateTo('profile')">Profile</a></li>
-                    <li><a href="#" onclick="logout()">Logout</a></li>
-                </ul>
-            </div>
-        </nav>
-
-        <!-- Home Page -->
-        <div id="homePage" class="page">
-            <section class="hero">
-                <div class="hero-content">
-                    <h2>Master Cybersecurity & IT Knowledge</h2>
-                    <p>Test your skills with comprehensive quizzes across multiple domains and difficulty levels</p>
-                    <button class="btn btn-primary" onclick="navigateTo('quizzes')">Start Learning</button>
-                </div>
-            </section>
-
-            <section class="features">
-                <div class="feature-card">
-                    <h3>📚 Diverse Topics</h3>
-                    <p>Cybersecurity, Networking, Cloud, Database, Web Dev, DevOps & more</p>
-                </div>
-                <div class="feature-card">
-                    <h3>📊 Progressive Levels</h3>
-                    <p>Beginner, Intermediate, Advanced & Expert difficulty levels</p>
-                </div>
-                <div class="feature-card">
-                    <h3>🏆 Track Progress</h3>
-                    <p>Monitor your performance with detailed results and statistics</p>
-                </div>
-                <div class="feature-card">
-                    <h3>⏱️ Timed Quizzes</h3>
-                    <p>Challenge yourself with time-limited assessments</p>
-                </div>
-            </section>
-        </div>
-
-        <!-- Auth Page -->
-        <div id="authPage" class="page">
-            <div class="auth-container">
-                <div class="auth-box" id="loginBox">
-                    <h2>Login</h2>
-                    <form onsubmit="handleLogin(event)">
-                        <input type="email" id="loginEmail" placeholder="Email" required>
-                        <input type="password" id="loginPassword" placeholder="Password" required>
-                        <button type="submit" class="btn btn-primary">Login</button>
-                    </form>
-                    <p>Don't have an account? <a href="#" onclick="toggleAuthForm()">Register</a></p>
+        <!-- Admin Dashboard Page -->
+        <div id="adminPage" class="page">
+            <div class="admin-container">
+                <h2>Admin Dashboard</h2>
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="switchAdminTab('overview')">Overview</button>
+                    <button class="tab-btn" onclick="switchAdminTab('quizzes')">Manage Quizzes</button>
+                    <button class="tab-btn" onclick="switchAdminTab('users')">Users</button>
+                    <button class="tab-btn" onclick="switchAdminTab('analytics')">Analytics</button>
                 </div>
 
-                <div class="auth-box" id="registerBox" style="display:none;">
-                    <h2>Register</h2>
-                    <form onsubmit="handleRegister(event)">
-                        <input type="text" id="regUsername" placeholder="Username" required>
-                        <input type="email" id="regEmail" placeholder="Email" required>
-                        <input type="password" id="regPassword" placeholder="Password" required>
-                        <input type="text" id="regFirstName" placeholder="First Name">
-                        <input type="text" id="regLastName" placeholder="Last Name">
-                        <button type="submit" class="btn btn-primary">Register</button>
-                    </form>
-                    <p>Already have an account? <a href="#" onclick="toggleAuthForm()">Login</a></p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Quizzes Page -->
-        <div id="quizzesPage" class="page">
-            <div class="quizzes-header">
-                <h2>Available Quizzes</h2>
-                <div class="filters">
-                    <select id="domainFilter" onchange="filterQuizzes()">
-                        <option value="">All Domains</option>
-                        <option value="cybersecurity">Cybersecurity</option>
-                        <option value="networking">Networking</option>
-                        <option value="cloud-computing">Cloud Computing</option>
-                        <option value="database">Database</option>
-                        <option value="web-development">Web Development</option>
-                        <option value="devops">DevOps</option>
-                        <option value="ethical-hacking">Ethical Hacking</option>
-                        <option value="cryptography">Cryptography</option>
-                    </select>
-                    <select id="difficultyFilter" onchange="filterQuizzes()">
-                        <option value="">All Levels</option>
-                        <option value="beginner">Beginner</option>
-                        <option value="intermediate">Intermediate</option>
-                        <option value="advanced">Advanced</option>
-                        <option value="expert">Expert</option>
-                    </select>
-                    <input type="text" id="searchInput" placeholder="Search quizzes..." onkeyup="filterQuizzes()">
-                </div>
-            </div>
-            <div id="quizzesList" class="quizzes-grid"></div>
-        </div>
-
-        <!-- Quiz Page -->
-        <div id="quizPage" class="page">
-            <div class="quiz-container">
-                <div class="quiz-header">
-                    <h2 id="quizTitle"></h2>
-                    <div class="quiz-info">
-                        <span id="questionCounter">Question 1/10</span>
-                        <span id="timeCounter">Time: 30:00</span>
-                    </div>
-                </div>
-                <div class="quiz-progress">
-                    <div class="progress-bar" id="progressBar"></div>
-                </div>
-                <div class="question-container">
-                    <h3 id="questionText"></h3>
-                    <div id="optionsContainer" class="options"></div>
-                </div>
-                <div class="quiz-actions">
-                    <button class="btn" onclick="previousQuestion()">Previous</button>
-                    <button class="btn btn-primary" onclick="nextQuestion()">Next</button>
-                    <button class="btn btn-success" onclick="submitQuiz()">Submit Quiz</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Results Page -->
-        <div id="resultsPage" class="page">
-            <div class="results-container">
-                <div class="results-card">
-                    <h2>Quiz Complete!</h2>
-                    <div class="score-display">
-                        <div class="score-circle">
-                            <span id="finalScore">85%</span>
+                <!-- Admin Overview Tab -->
+                <div id="adminOverview" class="admin-tab active">
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <h4>Total Users</h4>
+                            <p id="adminTotalUsers" class="stat-number">0</p>
                         </div>
-                        <div class="score-details">
-                            <p>Points: <strong id="pointsEarned">85/100</strong></p>
-                            <p>Status: <strong id="passStatus">Passed</strong></p>
-                            <p>Time: <strong id="timeTaken">15 minutes</strong></p>
+                        <div class="stat-box">
+                            <h4>Total Quizzes</h4>
+                            <p id="adminTotalQuizzes" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>Published Quizzes</h4>
+                            <p id="adminPublishedQuizzes" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>Total Attempts</h4>
+                            <p id="adminTotalAttempts" class="stat-number">0</p>
                         </div>
                     </div>
-                    <p id="resultFeedback" class="feedback"></p>
-                    <div class="results-actions">
-                        <button class="btn btn-primary" onclick="navigateTo('quizzes')">Take Another Quiz</button>
-                        <button class="btn" onclick="viewDetailedResults()">View Details</button>
+                </div>
+
+                <!-- Admin Quizzes Tab -->
+                <div id="adminQuizzes" class="admin-tab">
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" onclick="navigateTo('createQuiz')">Create New Quiz</button>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Domain</th>
+                                <th>Difficulty</th>
+                                <th>Questions</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminQuizzesTable"></tbody>
+                    </table>
+                </div>
+
+                <!-- Admin Users Tab -->
+                <div id="adminUsers" class="admin-tab">
+                    <div class="admin-search">
+                        <input type="text" id="adminUserSearch" placeholder="Search users..." onkeyup="searchAdminUsers()">
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Skill Level</th>
+                                <th>Total Score</th>
+                                <th>Quizzes</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUsersTable"></tbody>
+                    </table>
+                </div>
+
+                <!-- Admin Analytics Tab -->
+                <div id="adminAnalytics" class="admin-tab">
+                    <div class="analytics-charts">
+                        <div class="chart-container">
+                            <h4>Quiz Performance</h4>
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h4>Domain Distribution</h4>
+                            <canvas id="domainChart"></canvas>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Leaderboard Page -->
-        <div id="leaderboardPage" class="page">
-            <div class="leaderboard-container">
-                <h2>🏆 Leaderboard</h2>
-                <table class="leaderboard-table">
-                    <thead>
-                        <tr>
-                            <th>Rank</th>
-                            <th>Username</th>
-                            <th>Total Score</th>
-                            <th>Skill Level</th>
-                        </tr>
-                    </thead>
-                    <tbody id="leaderboardBody"></tbody>
-                </table>
+        <!-- Analytics Dashboard Page -->
+        <div id="analyticsPage" class="page">
+            <div class="analytics-container">
+                <h2>My Analytics</h2>
+                <div class="analytics-overview">
+                    <div class="analytics-card">
+                        <h4>Your Rank</h4>
+                        <p id="analyticsRank" class="big-number">--</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Quizzes Completed</h4>
+                        <p id="analyticsCompleted" class="big-number">0</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Average Score</h4>
+                        <p id="analyticsAverage" class="big-number">0%</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Total Score</h4>
+                        <p id="analyticsTotalScore" class="big-number">0</p>
+                    </div>
+                </div>
+
+                <h3>Progress by Domain</h3>
+                <div class="progress-list" id="progressByDomain"></div>
+
+                <h3>Recommended Quizzes</h3>
+                <div class="recommendations-grid" id="recommendationsGrid"></div>
             </div>
         </div>
 
-        <!-- Profile Page -->
-        <div id="profilePage" class="page">
-            <div class="profile-container">
-                <div class="profile-header">
-                    <h2>My Profile</h2>
+        <!-- Badges Page -->
+        <div id="badgesPage" class="page">
+            <div class="badges-container">
+                <h2>🏆 Your Badges</h2>
+                <div class="badges-grid" id="badgesGrid"></div>
+                
+                <h3>Available Badges</h3>
+                <div class="all-badges-grid" id="allBadgesGrid"></div>
+            </div>
+        </div>
+
+        <!-- Notifications Page -->
+        <div id="notificationsPage" class="page">
+            <div class="notifications-container">
+                <div class="notifications-header">
+                    <h2>Notifications</h2>
+                    <button class="btn" onclick="markAllNotificationsRead()">Mark All Read</button>
                 </div>
-                <div class="profile-content">
-                    <div class="profile-info">
-                        <div class="info-field">
-                            <label>Username:</label>
-                            <input type="text" id="profileUsername" disabled>
+                <div class="notifications-list" id="notificationsList"></div>
+            </div>
+        </div>
+
+        <!-- Certificates Page -->
+        <div id="certificatesPage" class="page">
+            <div class="certificates-container">
+                <h2>📜 My Certificates</h2>
+                <div class="certificates-grid" id="certificatesGrid"></div>
+            </div>
+        </div>
+
+        <!-- Create Quiz Page -->
+        <div id="createQuizPage" class="page">
+            <div class="create-quiz-container">
+                <h2>Create New Quiz</h2>
+                <form onsubmit="handleCreateQuiz(event)" class="quiz-form">
+                    <div class="form-group">
+                        <label>Quiz Title *</label>
+                        <input type="text" id="quizTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="quizDescription"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Domain *</label>
+                            <select id="quizDomain" required>
+                                <option value="">Select Domain</option>
+                                <option value="cybersecurity">Cybersecurity</option>
+                                <option value="networking">Networking</option>
+                                <option value="cloud-computing">Cloud Computing</option>
+                                <option value="database">Database</option>
+                                <option value="web-development">Web Development</option>
+                                <option value="devops">DevOps</option>
+                                <option value="ethical-hacking">Ethical Hacking</option>
+                                <option value="cryptography">Cryptography</option>
+                            </select>
                         </div>
-                        <div class="info-field">
-                            <label>Email:</label>
-                            <input type="email" id="profileEmail" disabled>
-                        </div>
-                        <div class="info-field">
-                            <label>First Name:</label>
-                            <input type="text" id="profileFirstName">
-                        </div>
-                        <div class="info-field">
-                            <label>Last Name:</label>
-                            <input type="text" id="profileLastName">
-                        </div>
-                        <div class="info-field">
-                            <label>Skill Level:</label>
-                            <select id="profileSkillLevel">
+                        <div class="form-group">
+                            <label>Difficulty *</label>
+                            <select id="quizDifficulty" required>
+                                <option value="">Select Difficulty</option>
                                 <option value="beginner">Beginner</option>
                                 <option value="intermediate">Intermediate</option>
                                 <option value="advanced">Advanced</option>
                                 <option value="expert">Expert</option>
                             </select>
                         </div>
-                        <div class="info-field">
-                            <label>Bio:</label>
-                            <textarea id="profileBio" placeholder="Tell us about yourself..."></textarea>
-                        </div>
-                        <button class="btn btn-primary" onclick="updateProfile()">Save Changes</button>
                     </div>
-                    <div class="profile-stats">
-                        <h3>Statistics</h3>
-                        <div class="stat-card">
-                            <p class="stat-label">Quizzes Completed</p>
-                            <p class="stat-value" id="quizzesCompleted">0</p>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Time Limit (minutes) *</label>
+                            <input type="number" id="quizTimeLimit" value="30" required>
                         </div>
-                        <div class="stat-card">
-                            <p class="stat-label">Total Score</p>
-                            <p class="stat-value" id="totalScore">0</p>
+                        <div class="form-group">
+                            <label>Passing Score (%) *</label>
+                            <input type="number" id="quizPassingScore" value="70" min="0" max="100" required>
                         </div>
                     </div>
-                </div>
+                    <div class="form-group">
+                        <label>Tags (comma-separated)</label>
+                        <input type="text" id="quizTags" placeholder="e.g., security, fundamentals">
+                    </div>
+                    <div id="questionsContainer"></div>
+                    <button type="button" class="btn" onclick="addQuestion()">+ Add Question</button>
+                    <button type="submit" class="btn btn-success" style="margin-top: 1rem;">Create Quiz</button>
+                </form>
             </div>
         </div>
-    </div>
-
-    <script src="js/api.js"></script>
-    <script src="js/app.js"></script>
-</body>
-</html>
